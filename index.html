@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Cetak WebView</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#fff;color:#122}
+button,a.btn{display:block;box-sizing:border-box;width:100%;margin:12px 0;padding:14px;border:0;border-radius:8px;background:#063b36;color:#fff;font-size:16px;text-align:center;text-decoration:none}
+#log{white-space:pre-wrap;background:#eef;padding:12px;border-radius:8px}
+</style>
+</head>
+<body>
+<h2>Tes Cetak</h2>
+<p>Klik satu per satu, lalu catat mana yang jalan.</p>
+<button onclick="catat('1');window.print()">1. window.print()</button>
+<button onclick="tab()">2. Buka tab baru</button>
+<a class="btn" href="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" onclick="catat('3')">3. Link PDF</a>
+<button onclick="blob()">4. Unduh file blob</button>
+<div id="log">Belum ada yang diklik.</div>
+<script>
+function catat(n){document.getElementById('log').textContent='Tombol '+n+' diklik'}
+function tab(){
+  catat('2');
+  var w=window.open('','_blank');
+  if(!w){document.getElementById('log').textContent='Tab baru diblokir';return}
+  w.document.write('<meta name="viewport" content="width=device-width"><h2>Bukti Reservasi (contoh)</h2><p>Nomor antrian: 5</p>');
+  w.document.close();
+}
+function blob(){
+  catat('4');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['contoh bukti'],{type:'text/plain'}));
+  a.download='bukti.txt';
+  document.body.appendChild(a);a.click();a.remove();
+}
+</script>
+</body>
+</html>
